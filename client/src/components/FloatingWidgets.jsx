@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, MessageCircle, Send, X } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
@@ -9,7 +9,9 @@ export default function FloatingWidgets() {
   const [dismissed, setDismissed] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [slidePaused, setSlidePaused] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const fabRef = useRef(null);
 
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -24,10 +26,23 @@ export default function FloatingWidgets() {
   }, []);
 
   useEffect(() => {
-    if (!slides.length || dismissed) return;
+    if (!slides.length || dismissed || slidePaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setSlideIdx((i) => (i + 1) % slides.length), 5500);
     return () => clearInterval(t);
-  }, [slides.length, dismissed]);
+  }, [slides.length, dismissed, slidePaused]);
+
+  useEffect(() => {
+    if (!chatOpen) return;
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        setChatOpen(false);
+        fabRef.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [chatOpen]);
 
   const active = slides[slideIdx];
 
@@ -63,7 +78,14 @@ export default function FloatingWidgets() {
     <>
       {/* Dismissible Scholarship Student Highlights Card (mirrors #tpc-mt-card) */}
       {!dismissed && pastHero && active && (
-        <aside className="floating-highlight" aria-label="Scholarship Student Highlights">
+        <aside
+          className="floating-highlight"
+          aria-label="Scholarship Student Highlights"
+          onMouseEnter={() => setSlidePaused(true)}
+          onMouseLeave={() => setSlidePaused(false)}
+          onFocus={() => setSlidePaused(true)}
+          onBlur={() => setSlidePaused(false)}
+        >
           <button
             type="button"
             className="fh-close"
@@ -112,6 +134,7 @@ export default function FloatingWidgets() {
       {/* Quick Enquiry / WhatsApp Support Drawer */}
       {chatOpen && (
         <div
+          id="quick-chat-dialog"
           className="card"
           role="dialog"
           aria-label="Quick help and enquiry"
@@ -123,7 +146,6 @@ export default function FloatingWidgets() {
             width: 'min(340px, calc(100vw - 2rem))',
             padding: 0,
             overflow: 'hidden',
-            boxShadow: 'var(--shadow-lg)',
           }}
         >
           <div className="dialog-head" style={{ background: 'var(--emerald-700)' }}>
@@ -142,6 +164,7 @@ export default function FloatingWidgets() {
                 <input
                   id="chat-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -169,7 +192,12 @@ export default function FloatingWidgets() {
                 </span>
               </label>
               {chatStatus && (
-                <div className={`status-box ${chatStatus.type}`} style={{ fontSize: '0.8rem', padding: '0.65rem 0.85rem' }}>
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`status-box ${chatStatus.type}`}
+                  style={{ fontSize: '0.8rem', padding: '0.65rem 0.85rem' }}
+                >
                   {chatStatus.type === 'success' && <CheckCircle2 size={16} style={{ flexShrink: 0 }} />}
                   <span>{chatStatus.text}</span>
                 </div>
@@ -193,9 +221,11 @@ export default function FloatingWidgets() {
       )}
 
       <button
+        ref={fabRef}
         type="button"
         className="floating-chat-fab"
         aria-expanded={chatOpen}
+        aria-controls="quick-chat-dialog"
         onClick={() => setChatOpen((v) => !v)}
       >
         <MessageCircle size={20} aria-hidden="true" />

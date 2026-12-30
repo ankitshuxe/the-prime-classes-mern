@@ -53,24 +53,44 @@ export default function Header() {
   const location = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const [pinnedDropdown, setPinnedDropdown] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState(null);
   const navRef = useRef(null);
+  const mobileBtnRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
+    clearCloseTimer();
     setOpenDropdown(null);
     setPinnedDropdown(null);
+    setMobileOpen(false);
+    setMobileExpanded(null);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => () => clearCloseTimer(), []);
 
   useEffect(() => {
     function onDocClick(e) {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setOpenDropdown(null);
         setPinnedDropdown(null);
+        setMobileOpen(false);
       }
     }
     function onKey(e) {
       if (e.key === 'Escape') {
+        const wasMobile = mobileOpen;
         setOpenDropdown(null);
         setPinnedDropdown(null);
+        setMobileOpen(false);
+        if (wasMobile) mobileBtnRef.current?.focus();
       }
     }
     document.addEventListener('mousedown', onDocClick);
@@ -129,7 +149,7 @@ export default function Header() {
       <div className="header-main">
         <div className="container header-inner">
           <Link to="/" className="brand-lockup" aria-label="The Prime Classes Home">
-            <BrandLogo variation="horizontal" variant="light" height={42} />
+            <BrandLogo variation="horizontal" variant="dark" height={48} />
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
@@ -140,13 +160,17 @@ export default function Header() {
                     key={item.id}
                     className="nav-item"
                     onMouseEnter={() => {
+                      clearCloseTimer();
                       if (window.matchMedia('(hover: hover)').matches && !pinnedDropdown) {
                         setOpenDropdown(item.id);
                       }
                     }}
                     onMouseLeave={() => {
                       if (window.matchMedia('(hover: hover)').matches && pinnedDropdown !== item.id) {
-                        setOpenDropdown(null);
+                        clearCloseTimer();
+                        closeTimerRef.current = setTimeout(() => {
+                          setOpenDropdown((curr) => (curr === item.id ? null : curr));
+                        }, 140);
                       }
                     }}
                   >
@@ -155,6 +179,16 @@ export default function Header() {
                       className="nav-trigger"
                       aria-expanded={openDropdown === item.id}
                       aria-controls={`dd-${item.id}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setPinnedDropdown(item.id);
+                          setOpenDropdown(item.id);
+                          requestAnimationFrame(() => {
+                            document.querySelector(`#dd-${item.id} a`)?.focus();
+                          });
+                        }
+                      }}
                       onClick={() => {
                         if (pinnedDropdown === item.id) {
                           setPinnedDropdown(null);
@@ -201,9 +235,79 @@ export default function Header() {
               <GraduationCap size={16} aria-hidden="true" />
               <span>Scholarship</span>
             </Link>
+            <button
+              ref={mobileBtnRef}
+              type="button"
+              className={`mobile-menu-btn${mobileOpen ? ' is-open' : ''}`}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMobileOpen((prev) => !prev)}
+            >
+              <span className="hamburger-lines" aria-hidden="true">
+                <span className="hamburger-bar" />
+                <span className="hamburger-bar" />
+              </span>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Responsive Mobile & Tablet Drawer */}
+      {mobileOpen && (
+        <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label="Mobile Navigation">
+          <div className="container">
+            <ul className="mobile-nav-list">
+              {NAV_ITEMS.map((item) =>
+                item.children ? (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      className="mobile-nav-trigger"
+                      aria-expanded={mobileExpanded === item.id}
+                      onClick={() =>
+                        setMobileExpanded((prev) => (prev === item.id ? null : item.id))
+                      }
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={17}
+                        aria-hidden="true"
+                        style={{
+                          transform: mobileExpanded === item.id ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 180ms ease',
+                        }}
+                      />
+                    </button>
+                    {mobileExpanded === item.id && (
+                      <ul className="mobile-sublist">
+                        {item.children.map((sub) => (
+                          <li key={sub.label}>
+                            <Link to={sub.to} onClick={() => setMobileOpen(false)}>
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ) : (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="mobile-nav-link"
+                      aria-current={isCurrent(item.to) ? 'page' : undefined}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

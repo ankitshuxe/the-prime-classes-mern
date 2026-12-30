@@ -39,15 +39,18 @@ const HERO_SLIDES = [
 export default function HomePage() {
   const { data, setActiveVideo } = useSiteData();
   const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
   const [activeNotice, setActiveNotice] = useState(2);
   const carouselRef = useRef(null);
 
   useEffect(() => {
+    if (heroPaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setInterval(() => {
       setHeroIdx((i) => (i + 1) % HERO_SLIDES.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroPaused]);
 
   const meta = data?.meta;
   const notices = data?.notices || [];
@@ -65,7 +68,14 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Full-Bleed Atmospheric Editorial Hero + Bottom Hairline Stats */}
-      <section className="hero-wrap" aria-label="The Prime Classes Featured Banner">
+      <section
+        className="hero-wrap"
+        aria-label="The Prime Classes Featured Banner"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+        onFocus={() => setHeroPaused(true)}
+        onBlur={() => setHeroPaused(false)}
+      >
         <div className="hero-bg-media" aria-hidden="true">
           <img
             src={HERO_SLIDES[heroIdx].image}
@@ -90,11 +100,11 @@ export default function HomePage() {
                 <strong>Navodaya</strong> coaching — Gwalior campus &amp; pan-India live batches.
               </p>
               <div className="hero-cta-row">
-                <Link to="/scholarship" className="btn btn-navy btn-lg">
+                <Link to="/scholarship" className="btn btn-gold btn-lg">
                   <GraduationCap size={18} aria-hidden="true" />
                   <span>Scholarship Registration</span>
                 </Link>
-                <Link to="/enquiry" className="btn btn-outline-navy btn-lg">
+                <Link to="/enquiry" className="btn btn-outline-light btn-lg">
                   <span>Enquire for Admission</span>
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
@@ -121,49 +131,80 @@ export default function HomePage() {
         <div className="hero-bottom-bar">
           <div className="container hero-stats-grid">
             <div className="hero-stat-item">
-              <Trophy size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div className="hero-stat-icon" aria-hidden="true">
+                <Trophy size={20} />
+              </div>
               <div>
                 <strong>1,000+ Selections</strong>
-                <span>Last 10 Years across AISSEE, RMS &amp; RIMC</span>
+                <span>10 Years · AISSEE, RMS &amp; RIMC</span>
               </div>
             </div>
             <div className="hero-stat-item">
-              <Award size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div className="hero-stat-icon" aria-hidden="true">
+                <Award size={20} />
+              </div>
               <div>
                 <strong>2026 Verified Results</strong>
                 <span>100 Sainik School · 18 RMS · 1 RIMC</span>
               </div>
             </div>
             <div className="hero-stat-item">
-              <Star size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div className="hero-stat-icon" aria-hidden="true">
+                <Star size={20} fill="currentColor" />
+              </div>
               <div>
-                <strong>4.9★ Rated Coaching</strong>
-                <span>841+ verified parent reviews in Gwalior</span>
+                <strong>4.9 Rated Coaching</strong>
+                <span>841+ verified parent reviews</span>
               </div>
             </div>
             <div className="hero-stat-item">
-              <ShieldCheck size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div className="hero-stat-icon" aria-hidden="true">
+                <ShieldCheck size={20} />
+              </div>
               <div>
                 <strong>Reg. No. C/1737531</strong>
-                <span>Trusted institute founded 31 Aug 2016</span>
+                <span>Founded 31 Aug 2016 · Gwalior</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Achievements & Results Ticker (exact copy preserved) */}
+      {/* Achievements & Results Ticker */}
       <div className="results-ticker" aria-label="Achievements and scholarship announcement ticker">
         <div className="ticker-track">
           {[0, 1].map((dup) => (
-            <div key={dup} style={{ display: 'inline-flex', alignItems: 'center', gap: '2rem' }} aria-hidden={dup === 1}>
-              <Link to="/mega-scholarship-test-2027" className="ticker-item hindi-text" style={{ color: 'var(--navy-900)' }}>
-                <span>🎉 मेगा स्कॉलरशिप टेस्ट में आज ही जॉइन कीजिए (17 जनवरी 2027) →</span>
+            <div key={dup} className="ticker-group" aria-hidden={dup === 1}>
+              <Link
+                to="/mega-scholarship-test-2027"
+                className="ticker-item ticker-item-highlight hindi-text"
+                tabIndex={dup === 1 ? -1 : undefined}
+              >
+                <Bell size={15} className="ticker-icon" aria-hidden="true" />
+                <span lang="hi">मेगा स्कॉलरशिप टेस्ट में आज ही जॉइन कीजिए (17 जनवरी 2027)</span>
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
-              <span className="ticker-item">🏆 1000+ Selections in Last 10 Years</span>
-              <span className="ticker-item">2026 Results: 100 Sainik School | 18 RMS | 1 RIMC</span>
-              <span className="ticker-item">4.9★ Rated Coaching in Gwalior</span>
-              <span className="ticker-item">New Offline &amp; Online Batches Open</span>
+              <span className="ticker-sep" aria-hidden="true" />
+              <span className="ticker-item">
+                <Trophy size={15} className="ticker-icon ticker-icon-gold" aria-hidden="true" />
+                <span>1000+ Selections in Last 10 Years</span>
+              </span>
+              <span className="ticker-sep" aria-hidden="true" />
+              <span className="ticker-item">
+                <Award size={15} className="ticker-icon ticker-icon-sage" aria-hidden="true" />
+                <span>2026 Results: 100 Sainik School | 18 RMS | 1 RIMC</span>
+              </span>
+              <span className="ticker-sep" aria-hidden="true" />
+              <span className="ticker-item">
+                <Star size={15} className="ticker-icon ticker-icon-gold" fill="currentColor" aria-hidden="true" />
+                <span>4.9 Rated Coaching in Gwalior</span>
+              </span>
+              <span className="ticker-sep" aria-hidden="true" />
+              <span className="ticker-item">
+                <GraduationCap size={16} className="ticker-icon ticker-icon-sage" aria-hidden="true" />
+                <span>New Offline &amp; Online Batches Open</span>
+              </span>
+              <span className="ticker-sep" aria-hidden="true" />
             </div>
           ))}
         </div>

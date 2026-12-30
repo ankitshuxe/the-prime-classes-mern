@@ -46,7 +46,7 @@ export default function Footer() {
           {/* Column 1 — Brand + Socials + Newsletter (Ref 2 + Ref 3) */}
           <div className="footer-col">
             <Link to="/" className="brand-lockup" style={{ marginBottom: '1rem' }} aria-label="The Prime Classes Home">
-              <BrandLogo variation="horizontal" variant="dark" height={44} />
+              <BrandLogo variation="horizontal" variant="light" height={54} />
             </Link>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.65, margin: '0 0 1rem', maxWidth: '34ch' }}>
               {meta?.tagline ||

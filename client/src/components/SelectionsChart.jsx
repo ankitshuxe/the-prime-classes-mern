@@ -63,15 +63,15 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
           <strong>664</strong>
           <span>2020–2026 Total Selections</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '86%', '--kpi-color': '#8fc0b2' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '86%', '--kpi-color': '#89C496' }}>
           <strong>575</strong>
           <span>Sainik School (2020–26)</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '48%', '--kpi-color': '#d5e5df' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '48%', '--kpi-color': '#EB9A3F' }}>
           <strong>87</strong>
           <span>RMS Selections (2020–26)</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '22%', '--kpi-color': '#62b39c' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '22%', '--kpi-color': '#b8dec0' }}>
           <strong>2</strong>
           <span>RIMC Selections (2025–26)</span>
         </div>
@@ -81,15 +81,15 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
         <div className="chart-readout-row">
           <div className="chart-legend" aria-label="Legend">
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#8fc0b2' }} />
+              <span className="legend-swatch" style={{ background: '#89C496' }} />
               Sainik School
             </span>
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#e6efec' }} />
+              <span className="legend-swatch" style={{ background: '#EB9A3F' }} />
               RMS
             </span>
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#62b39c' }} />
+              <span className="legend-swatch" style={{ background: '#ffffff' }} />
               RIMC
             </span>
           </div>
@@ -119,14 +119,14 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                         className="chart-seg"
                         style={{
                           height: `${(row.sainik / maxTotal) * 84}%`,
-                          background: '#8fc0b2',
+                          background: '#89C496',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: `${(row.rms / maxTotal) * 84}%`,
-                          background: '#e6efec',
+                          background: '#EB9A3F',
                         }}
                       />
                       {row.rimc > 0 && (
@@ -134,7 +134,7 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                           className="chart-seg"
                           style={{
                             height: `${Math.max(4, (row.rimc / maxTotal) * 84)}%`,
-                            background: '#62b39c',
+                            background: '#ffffff',
                           }}
                         />
                       )}
@@ -145,21 +145,21 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                         className="chart-seg"
                         style={{
                           height: `${(row.sainik / maxSingle) * 84}%`,
-                          background: '#8fc0b2',
+                          background: '#89C496',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: `${Math.max(3, (row.rms / maxSingle) * 84)}%`,
-                          background: '#e6efec',
+                          background: '#EB9A3F',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: row.rimc > 0 ? '8%' : '0%',
-                          background: '#62b39c',
+                          background: '#ffffff',
                         }}
                       />
                     </div>

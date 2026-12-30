@@ -1,20 +1,24 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 export default function Accordion({ items = [], defaultOpen = 0 }) {
   const [openIndex, setOpenIndex] = useState(defaultOpen);
+  const baseId = useId();
 
   return (
     <div className="accordion-list">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
+        const panelId = `${baseId}-panel-${idx}`;
+        const triggerId = `${baseId}-trigger-${idx}`;
         return (
           <div key={item.question || idx} className={`accordion-item ${isOpen ? 'open' : ''}`}>
             <button
+              id={triggerId}
               type="button"
               className="accordion-trigger"
               aria-expanded={isOpen}
-              aria-controls={`acc-panel-${idx}`}
+              aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
             >
               <span>{item.question}</span>
@@ -30,7 +34,7 @@ export default function Accordion({ items = [], defaultOpen = 0 }) {
               />
             </button>
             {isOpen && (
-              <div id={`acc-panel-${idx}`} className="accordion-panel">
+              <div id={panelId} role="region" aria-labelledby={triggerId} className="accordion-panel">
                 {item.answer}
               </div>
             )}

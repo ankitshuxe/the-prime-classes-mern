@@ -19,9 +19,38 @@ import ContactPage from './pages/ContactPage';
 import { StudentCornerPage, StudentLoginPage } from './pages/StudentCornerPage';
 import { BlogPage, CareersPage, FaqsPage, GalleryPage, LegalPage } from './pages/CommunityPages';
 
+const ROUTE_TITLES = {
+  '/': 'The Prime Classes — Sainik School, RMS, RIMC & Navodaya Coaching in Gwalior',
+  '/about-us': 'About Us | The Prime Classes Gwalior',
+  '/our-course': 'Courses & Batches | The Prime Classes Gwalior',
+  '/services': 'Our Services | The Prime Classes Gwalior',
+  '/rimc-coaching-in-gwalior': 'RIMC Coaching in Gwalior | The Prime Classes',
+  '/rms-coaching-in-gwalior': 'RMS Coaching in Gwalior | The Prime Classes',
+  '/sainik-school-coaching-in-gwalior': 'Sainik School (AISSEE) Coaching in Gwalior | The Prime Classes',
+  '/nda-foundation-coaching-in-gwalior': 'NDA Foundation Coaching in Gwalior | The Prime Classes',
+  '/aarambh-2-0-sainik-school-rms-prep': 'Aarambh 2.0 Batch (Class 6) | The Prime Classes',
+  '/aaveg-batch-class-9-sainik-school-rms-prep': 'Aaveg Batch (Class 9) | The Prime Classes',
+  '/navodaya-class-6-foundation-course-jnvst-prep': 'Navodaya Class 6 Foundation (JNVST) | The Prime Classes',
+  '/our-products': 'Books & Study Material | The Prime Classes',
+  '/testimonials': 'Verified Results & Testimonials | The Prime Classes',
+  '/scholarship': 'Scholarship Registration | The Prime Classes',
+  '/mega-scholarship-test-2027': 'Mega Scholarship Test 2027 | The Prime Classes',
+  '/enquiry': 'Admission Enquiry | The Prime Classes',
+  '/contact': 'Contact Us | The Prime Classes Gwalior',
+  '/student-corner': 'Student Corner | The Prime Classes',
+  '/student-login': 'Student Login | The Prime Classes',
+  '/category/blog': 'Blog & Exam Guides | The Prime Classes',
+  '/our-gallery': 'Campus Gallery | The Prime Classes',
+  '/career': 'Careers | The Prime Classes Gwalior',
+  '/faqs': 'Frequently Asked Questions | The Prime Classes',
+  '/privacy-policy': 'Privacy Policy | The Prime Classes',
+  '/terms-conditions': 'Terms & Conditions | The Prime Classes',
+};
+
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    document.title = ROUTE_TITLES[pathname] || ROUTE_TITLES['/'];
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
@@ -40,7 +69,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Header />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about-us" element={<AboutPage />} />

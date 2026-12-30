@@ -106,7 +106,7 @@ export default function DialogModals() {
             <img
               src={lightboxImage.image}
               alt={lightboxImage.title}
-              style={{ width: '100%', maxHeight: '72dvh', objectFit: 'contain', borderRadius: '12px' }}
+              style={{ width: '100%', maxHeight: '72dvh', objectFit: 'contain', borderRadius: 'var(--r-md)' }}
             />
             {lightboxImage.category && (
               <p style={{ margin: '0.85rem 0 0', fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
