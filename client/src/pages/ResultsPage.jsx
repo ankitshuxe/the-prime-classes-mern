@@ -21,7 +21,13 @@ export default function ResultsPage() {
 
   return (
     <>
-      <section className="page-hero">
+      <section
+        className="page-hero"
+        style={{
+          '--page-hero-bg':
+            "url('https://plus.unsplash.com/premium_photo-1691962725045-57ff9e77f0bd?auto=format&fit=crop&w=1920&q=85')",
+        }}
+      >
         <div className="container">
           <div className="breadcrumbs">
             <Link to="/">Home</Link> <span>›</span> <span>Results &amp; Testimonials</span>

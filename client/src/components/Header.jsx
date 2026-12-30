@@ -55,9 +55,11 @@ export default function Header() {
   const [pinnedDropdown, setPinnedDropdown] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const navRef = useRef(null);
   const mobileBtnRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const lastScrollYRef = useRef(0);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -72,9 +74,112 @@ export default function Header() {
     setPinnedDropdown(null);
     setMobileOpen(false);
     setMobileExpanded(null);
+    setHeaderHidden(false);
+    lastScrollYRef.current = window.scrollY || 0;
   }, [location.pathname, location.hash]);
 
   useEffect(() => () => clearCloseTimer(), []);
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY || 0;
+    let rafId = null;
+
+    const updateHeaderVisibility = () => {
+      rafId = null;
+      const currentY = Math.max(0, window.scrollY || 0);
+      const delta = currentY - lastScrollYRef.current;
+
+      if (mobileOpen || openDropdown || pinnedDropdown || currentY <= 80) {
+        setHeaderHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      if (delta > 6) {
+        setHeaderHidden(true);
+        lastScrollYRef.current = currentY;
+      } else if (delta < -4) {
+        setHeaderHidden(false);
+        lastScrollYRef.current = currentY;
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateHeaderVisibility);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [mobileOpen, openDropdown, pinnedDropdown]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    let touchStartY = 0;
+
+    const shouldBlockDrawerScroll = (drawer, deltaY) => {
+      if (!drawer) return true;
+      const canScroll = drawer.scrollHeight > drawer.clientHeight;
+      if (!canScroll) return true;
+      if (deltaY < 0 && drawer.scrollTop <= 0) return true;
+      if (deltaY > 0 && drawer.scrollTop + drawer.clientHeight >= drawer.scrollHeight - 1) return true;
+      return false;
+    };
+
+    const onWheel = (e) => {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer || !drawer.contains(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      if (shouldBlockDrawerScroll(drawer, e.deltaY)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (e) => {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer || !drawer.contains(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      if (e.touches.length === 1) {
+        const deltaY = touchStartY - e.touches[0].clientY;
+        if (shouldBlockDrawerScroll(drawer, deltaY)) {
+          e.preventDefault();
+        }
+      }
+    };
+
+    const onResize = () => {
+      if (window.innerWidth > 1024) {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('wheel', onWheel, { passive: false });
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      document.removeEventListener('wheel', onWheel);
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     function onDocClick(e) {
@@ -107,7 +212,7 @@ export default function Header() {
   };
 
   return (
-    <header className="site-header" ref={navRef}>
+    <header className={`site-header${headerHidden ? ' site-header--hidden' : ''}`} ref={navRef}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

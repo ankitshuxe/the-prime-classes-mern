@@ -44,9 +44,10 @@
   --border-strong: #c5cbc4;
 
   /* Typography */
-  --font-sans: 'DM Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Suwannaphum', 'Plus Jakarta Sans', 'Noto Sans Devanagari', Georgia, serif;
   --font-serif: 'Playfair Display', Georgia, serif;
-  --font-hi: 'Noto Sans Devanagari', 'DM Sans', sans-serif;
+  --font-hi: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
 
   /* Scale (clamp max <= 2.5x min per WCAG 1.4.4) */
   --text-hero: clamp(2.15rem, 1.4rem + 2.6vw, 3.65rem);
@@ -93,6 +94,16 @@ body {
   color: var(--ink);
   background: var(--canvas);
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
 
 img,
@@ -435,6 +446,22 @@ aside[style*='navy-950'] .btn-gold:hover,
   background: var(--teal-500);
   color: var(--ink);
   border-bottom: 1px solid rgba(19, 62, 35, 0.2);
+  transition: transform 240ms var(--ease);
+  will-change: transform;
+}
+
+.site-header.site-header--hidden {
+  transform: translateY(-100%);
+}
+
+.site-header:focus-within {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .utility-bar {
@@ -761,11 +788,19 @@ aside[style*='navy-950'] .btn-gold:hover,
 }
 
 .mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 899;
   background: var(--teal-500);
   border-top: 1px solid rgba(19, 62, 35, 0.18);
+  box-shadow: 0 16px 32px rgba(13, 31, 22, 0.18);
   padding: 1rem 0 1.5rem;
   max-block-size: calc(100dvh - 76px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-nav-list {
@@ -824,17 +859,17 @@ aside[style*='navy-950'] .btn-gold:hover,
 }
 
 /* ============================================================================
-   Hero Section (Deep Primary Forest Left -> Smooth Fade into Campus Image Right)
+   Hero Section (Full-bleed Campus Image with Dark Black Overlay)
    ============================================================================ */
 .hero-wrap {
   position: relative;
-  background: var(--navy-950);
+  background: #000000;
   color: #ffffff;
   overflow: hidden;
   min-height: calc(100dvh - 104px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 @media (max-width: 520px) {
@@ -845,11 +880,10 @@ aside[style*='navy-950'] .btn-gold:hover,
 
 .hero-bg-media {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 64%;
+  inset: 0;
+  width: 100%;
   z-index: 0;
+  background: #000000;
 }
 
 .hero-bg-media img {
@@ -857,6 +891,7 @@ aside[style*='navy-950'] .btn-gold:hover,
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  opacity: 0.78;
   transition: opacity 500ms ease;
 }
 
@@ -864,30 +899,8 @@ aside[style*='navy-950'] .btn-gold:hover,
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    to right,
-    var(--navy-950) 0%,
-    var(--navy-900) 34%,
-    rgba(19, 62, 35, 0.92) 45%,
-    rgba(19, 62, 35, 0.54) 62%,
-    rgba(14, 47, 26, 0.14) 84%,
-    transparent 100%
-  );
-}
-
-@media (max-width: 900px) {
-  .hero-bg-media {
-    width: 100%;
-    opacity: 0.25;
-  }
-  .hero-bg-scrim {
-    background: linear-gradient(
-      to bottom,
-      rgba(14, 47, 26, 0.94) 0%,
-      rgba(19, 62, 35, 0.88) 60%,
-      rgba(14, 47, 26, 0.97) 100%
-    );
-  }
+  background: rgba(0, 0, 0, 0.48);
+  mix-blend-mode: multiply;
 }
 
 .hero-content-wrap {
@@ -981,75 +994,6 @@ aside[style*='navy-950'] .btn-gold:hover,
   width: 22px;
   border-radius: var(--r-pill);
   background: var(--gold-500);
-}
-
-/* Bottom Stats Cards anchored cleanly at bottom of Hero */
-.hero-bottom-bar {
-  position: relative;
-  z-index: 2;
-  padding-bottom: clamp(1.25rem, 2vw, 2rem);
-}
-
-.hero-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-@media (max-width: 900px) {
-  .hero-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .hero-stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hero-stat-item {
-  display: flex;
-  align-items: center;
-  gap: 0.95rem;
-  padding: 1.1rem 1.25rem;
-  background: var(--teal-500);
-  border: 1px solid rgba(19, 62, 35, 0.18);
-  border-radius: var(--r-md);
-  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
-}
-
-.hero-stat-item:hover {
-  transform: translateY(-2px);
-  background: #97cfa3;
-}
-
-.hero-stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-md);
-  display: grid;
-  place-items: center;
-  background: var(--navy-900);
-  color: var(--gold-500);
-  flex-shrink: 0;
-}
-
-.hero-stat-item strong {
-  display: block;
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1.25;
-}
-
-.hero-stat-item > div > span {
-  display: block;
-  font-size: 0.79rem;
-  font-weight: 500;
-  color: var(--navy-950);
-  line-height: 1.4;
-  margin-top: 0.18rem;
 }
 
 /* Marquee Ticker */
@@ -2328,10 +2272,30 @@ aside[style*='navy-950'] .btn-gold:hover,
    Subpage Hero Banner
    ============================================================================ */
 .page-hero {
-  background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 100%);
-  color: #ffffff;
-  padding-block: clamp(2.5rem, 2rem + 2vw, 4.25rem);
   position: relative;
+  overflow: hidden;
+  background-color: #0c1f14;
+  background-image: var(
+    --page-hero-bg,
+    url('https://plus.unsplash.com/premium_photo-1683887034491-f58b4c4fca72?auto=format&fit=crop&w=1920&q=85')
+  );
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding-block: clamp(3.25rem, 2.5rem + 2.5vw, 5.25rem);
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(10, 26, 17, 0.72);
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .breadcrumbs {
@@ -2351,7 +2315,7 @@ aside[style*='navy-950'] .btn-gold:hover,
 .page-hero h1 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.9rem, 1.4rem + 2vw, 3.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.025em;
 }

@@ -77,7 +77,13 @@ export default function ProductsPage() {
 
   return (
     <>
-      <section className="page-hero">
+      <section
+        className="page-hero"
+        style={{
+          '--page-hero-bg':
+            "url('https://plus.unsplash.com/premium_photo-1664372145541-4556b409492e?auto=format&fit=crop&w=1920&q=85')",
+        }}
+      >
         <div className="container">
           <div className="breadcrumbs">
             <Link to="/">Home</Link> <span>›</span> <span>Products &amp; Books</span>

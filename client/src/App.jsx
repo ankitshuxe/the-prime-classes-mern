@@ -17,7 +17,7 @@ import MegaTestPage from './pages/MegaTestPage';
 import EnquiryWizardPage from './pages/EnquiryWizardPage';
 import ContactPage from './pages/ContactPage';
 import { StudentCornerPage, StudentLoginPage } from './pages/StudentCornerPage';
-import { BlogPage, CareersPage, FaqsPage, GalleryPage, LegalPage } from './pages/CommunityPages';
+import { BlogPage, CareersPage, FaqsPage, GalleryPage, LegalPage, NotFoundPage } from './pages/CommunityPages';
 
 const ROUTE_TITLES = {
   '/': 'The Prime Classes — Sainik School, RMS, RIMC & Navodaya Coaching in Gwalior',
@@ -45,12 +45,13 @@ const ROUTE_TITLES = {
   '/faqs': 'Frequently Asked Questions | The Prime Classes',
   '/privacy-policy': 'Privacy Policy | The Prime Classes',
   '/terms-conditions': 'Terms & Conditions | The Prime Classes',
+  '/404': 'Page Not Found | The Prime Classes',
 };
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = ROUTE_TITLES[pathname] || ROUTE_TITLES['/'];
+    document.title = ROUTE_TITLES[pathname] || 'Page Not Found | The Prime Classes';
     if (hash) {
       const target = document.querySelector(hash);
       if (target) {
@@ -109,8 +110,9 @@ export default function App() {
 
             <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
             <Route path="/terms-conditions" element={<LegalPage type="terms" />} />
+            <Route path="/404" element={<NotFoundPage />} />
 
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />

@@ -295,3 +295,44 @@ export function LegalPage({ type = 'privacy' }) {
     </>
   );
 }
+
+export function NotFoundPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <div className="breadcrumbs">
+            <Link to="/">Home</Link> <span>›</span> <span>404 — Page Not Found</span>
+          </div>
+          <h1>404 — Page Not Found</h1>
+          <p>The page you are looking for may have moved or does not exist.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container card" style={{ maxWidth: '720px', padding: '2.25rem', textAlign: 'center' }}>
+          <span className="kicker">Error 404</span>
+          <h2 className="section-title" style={{ marginTop: '0.35rem' }}>
+            We couldn&apos;t find that page
+          </h2>
+          <p style={{ color: 'var(--ink-secondary)', marginBottom: '1.75rem' }}>
+            Use one of the quick links below to continue exploring The Prime Classes courses, scholarship tests, or admissions desk.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
+            <Link to="/" className="btn btn-primary">
+              Back to Home
+            </Link>
+            <Link to="/our-course" className="btn btn-outline">
+              Explore Courses
+            </Link>
+            <Link to="/scholarship" className="btn btn-gold">
+              Scholarship Test
+            </Link>
+            <Link to="/contact" className="btn btn-outline">
+              Contact Admissions
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -13,7 +13,6 @@ import {
   MessageCircle,
   Phone,
   Play,
-  ShieldCheck,
   Smartphone,
   Star,
   Trophy,
@@ -25,12 +24,12 @@ import Accordion from '../components/Accordion';
 
 const HERO_SLIDES = [
   {
-    image: '/images/faq-campus-building.jpg',
+    image: '/images/hero-campus-hq.jpg',
     alt: 'The Prime Classes Gwalior Campus',
     label: 'The Prime Classes Campus, Gwalior',
   },
   {
-    image: '/images/hero-inset-classroom.jpg',
+    image: '/images/hero-classroom-hq.jpg',
     alt: 'Focused Classroom Mentoring at The Prime Classes Gwalior',
     label: '119 Verified Selections Across AISSEE, RMS & RIMC',
   },
@@ -123,48 +122,6 @@ export default function HomePage() {
                   onClick={() => setHeroIdx(idx)}
                 />
               ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Integrated Hairline Trust Bar (cleanly anchored inside Hero bottom) */}
-        <div className="hero-bottom-bar">
-          <div className="container hero-stats-grid">
-            <div className="hero-stat-item">
-              <div className="hero-stat-icon" aria-hidden="true">
-                <Trophy size={20} />
-              </div>
-              <div>
-                <strong>1,000+ Selections</strong>
-                <span>10 Years · AISSEE, RMS &amp; RIMC</span>
-              </div>
-            </div>
-            <div className="hero-stat-item">
-              <div className="hero-stat-icon" aria-hidden="true">
-                <Award size={20} />
-              </div>
-              <div>
-                <strong>2026 Verified Results</strong>
-                <span>100 Sainik School · 18 RMS · 1 RIMC</span>
-              </div>
-            </div>
-            <div className="hero-stat-item">
-              <div className="hero-stat-icon" aria-hidden="true">
-                <Star size={20} fill="currentColor" />
-              </div>
-              <div>
-                <strong>4.9 Rated Coaching</strong>
-                <span>841+ verified parent reviews</span>
-              </div>
-            </div>
-            <div className="hero-stat-item">
-              <div className="hero-stat-icon" aria-hidden="true">
-                <ShieldCheck size={20} />
-              </div>
-              <div>
-                <strong>Reg. No. C/1737531</strong>
-                <span>Founded 31 Aug 2016 · Gwalior</span>
-              </div>
             </div>
           </div>
         </div>
