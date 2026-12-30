@@ -31,6 +31,7 @@ export default function MegaTestPage() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+  const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
     const t = setInterval(() => setLeft(getTimeLeft()), 1000);
@@ -69,6 +70,7 @@ export default function MegaTestPage() {
         preferredLanguage: 'English',
         consent: false,
       });
+      setFormKey((k) => k + 1);
     } catch (err) {
       setStatus({ type: 'error', text: err.message });
     } finally {
@@ -232,7 +234,7 @@ export default function MegaTestPage() {
               </h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="form-grid" aria-label="Mega Scholarship Test 2027 Registration">
+            <form key={formKey} onSubmit={handleSubmit} className="form-grid" aria-label="Mega Scholarship Test 2027 Registration">
               <div className="field">
                 <label htmlFor="ms-student">Student Name *</label>
                 <input id="ms-student" required value={form.studentName} onChange={update('studentName')} placeholder="Full name of student" />
@@ -243,7 +245,7 @@ export default function MegaTestPage() {
               </div>
               <div className="field">
                 <label htmlFor="ms-phone">Mobile / WhatsApp Number *</label>
-                <input id="ms-phone" type="tel" required pattern="[0-9+\s-]{10,15}" value={form.phone} onChange={update('phone')} placeholder="10-digit mobile number" />
+                <input id="ms-phone" type="tel" required pattern="[0-9+\s\-]{10,15}" value={form.phone} onChange={update('phone')} placeholder="10-digit mobile number" />
               </div>
               <div className="field">
                 <label htmlFor="ms-class">Current Class *</label>

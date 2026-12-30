@@ -11,12 +11,12 @@ export default function AboutPage() {
   const faqs = (data?.faqs || []).filter((f) => f.language === 'en');
 
   const gallery = [
-    { src: '/images/hero-inset-classroom.jpg', cap: 'Interactive Classroom Learning' },
-    { src: '/images/exam-omr-session.jpg', cap: 'Weekly OMR Mock Simulations' },
-    { src: '/images/about-students-group.jpg', cap: 'Merit & Trophy Achievers' },
-    { src: '/images/campus-fitness-drill.jpg', cap: 'Sports, Fitness & Discipline' },
-    { src: '/images/faq-campus-building.jpg', cap: 'Academic Campus Environment' },
-    { src: '/images/brahmastra-books.jpg', cap: 'Brahmastra Study Modules' },
+    { src: '/images/tpc-about-classroom.webp', cap: 'Interactive Classroom Learning' },
+    { src: '/images/tpc-about-study-practice.webp', cap: 'Focused Study & Practice Sessions' },
+    { src: '/images/tpc-about-campus-achievers.webp', cap: 'Merit & Trophy Achievers' },
+    { src: '/images/tpc-about-junior-batch.webp', cap: 'Junior Foundation Batch' },
+    { src: '/images/tpc-about-team-group-2.webp', cap: 'Our Faculty & Mentors Team' },
+    { src: '/images/tpc-about-workplace.webp', cap: 'Gwalior Campus & Academic Desk' },
   ];
 
   return (
@@ -87,7 +87,11 @@ export default function AboutPage() {
             </ul>
             <div className="card" style={{ marginTop: '1.25rem', background: 'var(--navy-950)', color: '#fff' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '0.6rem' }}>
-                <div className="brand-crest" style={{ width: 46, height: 46 }}>CK</div>
+                <img
+                  src="/images/tpc-about-founder-ck-sir.webp"
+                  alt="C.K. Mishra (CK Sir) — Founder & Chief Mentor"
+                  style={{ width: 52, height: 52, objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
+                />
                 <div>
                   <strong style={{ display: 'block', fontSize: '1rem' }}>{meta?.founder?.name || 'C.K. Mishra'} (“CK Sir”)</strong>
                   <span style={{ fontSize: '0.8rem', color: 'var(--gold-400)' }}>Founder &amp; Chief Mentor</span>
@@ -101,13 +105,13 @@ export default function AboutPage() {
 
           <div style={{ display: 'grid', gap: '1rem' }}>
             <img
-              src="/images/faq-campus-building.jpg"
+              src="/images/tpc-about-hero-campus.webp"
               alt="The Prime Classes Gwalior Campus"
               style={{ borderRadius: 'var(--r-xl)', width: '100%', aspectRatio: '4/3', objectFit: 'cover', boxShadow: 'var(--shadow-md)' }}
             />
             <img
-              src="/images/hero-inset-classroom.jpg"
-              alt="Classroom mentoring"
+              src="/images/tpc-about-classroom.webp"
+              alt="Classroom mentoring at The Prime Classes"
               style={{ borderRadius: 'var(--r-lg)', width: '100%', aspectRatio: '16/9', objectFit: 'cover', boxShadow: 'var(--shadow-sm)' }}
             />
           </div>

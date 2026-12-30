@@ -25,13 +25,13 @@ import Accordion from '../components/Accordion';
 
 const HERO_SLIDES = [
   {
-    image: '/images/hero-cadets-campus.jpg',
-    alt: '100+ Students Selected in Sainik School - The Prime Classes Gwalior',
-    label: '100+ Sainik School Selections in 2026',
+    image: '/images/faq-campus-building.jpg',
+    alt: 'The Prime Classes Gwalior Campus',
+    label: 'The Prime Classes Campus, Gwalior',
   },
   {
-    image: '/images/about-students-group.jpg',
-    alt: 'The Prime Classes Gwalior - Sainik School and RMS Exam Selection Banner',
+    image: '/images/hero-inset-classroom.jpg',
+    alt: 'Focused Classroom Mentoring at The Prime Classes Gwalior',
     label: '119 Verified Selections Across AISSEE, RMS & RIMC',
   },
 ];
@@ -64,129 +64,96 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Editorial Deep Navy Hero (Ref 1 angled bottom + Ref 2 visual showcase + inset photo) */}
+      {/* 1. Full-Bleed Atmospheric Editorial Hero + Bottom Hairline Stats */}
       <section className="hero-wrap" aria-label="The Prime Classes Featured Banner">
-        <div className="hero-accent-shape" aria-hidden="true" />
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-eyebrow">
-              <Award size={15} aria-hidden="true" />
-              <span>Gwalior’s Trusted Defence Entrance Institute · Since 2016</span>
-            </div>
-            <h1 className="hero-title">
-              Turn Defence Ambition into <span className="editorial-italic">Achievement</span> &amp;{' '}
-              <span className="editorial-italic">Selection</span>.
-            </h1>
-            <p className="hero-desc">
-              Premier coaching for <strong>Sainik School (AISSEE)</strong>,{' '}
-              <strong>Rashtriya Military School (RMS)</strong>, <strong>RIMC Dehradun</strong>, and{' '}
-              <strong>Navodaya Vidyalaya (JNVST)</strong> — structured offline mentoring in Gwalior &amp;
-              live online batches across India.
-            </p>
-            <div className="hero-cta-row">
-              <Link to="/scholarship" className="btn btn-gold btn-lg">
-                <GraduationCap size={19} aria-hidden="true" />
-                <span>Scholarship Registration</span>
-              </Link>
-              <Link to="/enquiry" className="btn btn-outline-light btn-lg">
-                <span>Enquire for Admission</span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+        <div className="hero-bg-media" aria-hidden="true">
+          <img
+            src={HERO_SLIDES[heroIdx].image}
+            alt={HERO_SLIDES[heroIdx].alt}
+            loading="eager"
+          />
+        </div>
+        <div className="hero-bg-scrim" aria-hidden="true" />
+
+        <div className="container hero-content-wrap">
+          <div className="hero-top-row">
+            <div className="hero-copy">
+              <div className="hero-eyebrow">
+                <Award size={15} aria-hidden="true" />
+                <span>Gwalior’s Trusted Defence Entrance Institute · Since 2016</span>
+              </div>
+              <h1 className="hero-title">
+                Turn Defence Ambition into <span className="editorial-italic">Achievement</span> &amp;{' '}
+                <span className="editorial-italic">Selection</span>.
+              </h1>
+              <p className="hero-desc">
+                Premier coaching for <strong>Sainik School (AISSEE)</strong>,{' '}
+                <strong>Rashtriya Military School (RMS)</strong>, <strong>RIMC Dehradun</strong>, and{' '}
+                <strong>Navodaya Vidyalaya (JNVST)</strong> — structured offline mentoring in Gwalior &amp;
+                live online batches across India.
+              </p>
+              <div className="hero-cta-row">
+                <Link to="/scholarship" className="btn btn-navy btn-lg">
+                  <GraduationCap size={18} aria-hidden="true" />
+                  <span>Scholarship Registration</span>
+                </Link>
+                <Link to="/enquiry" className="btn btn-outline-navy btn-lg">
+                  <span>Enquire for Admission</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="hero-social-proof">
-              <div className="hero-proof-stat">
-                <strong>4.9★</strong>
-                <span>841+ Google Reviews</span>
-              </div>
-              <div className="avatar-stack" aria-hidden="true">
-                <img src="/images/exam-sainik-cadet.jpg" alt="" />
-                <img src="/images/exam-rms-cadet.jpg" alt="" />
-                <img src="/images/exam-rimc-cadet.jpg" alt="" />
-                <img src="/images/exam-navodaya-student.jpg" alt="" />
-              </div>
-              <div className="hero-proof-stat">
-                <strong style={{ color: '#fff', fontSize: '1.25rem' }}>1,000+</strong>
-                <span>Selections in Last 10 Years</span>
-              </div>
+            <div className="hero-banner-controls" role="tablist" aria-label="Hero banner slides">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === heroIdx}
+                  aria-label={s.label}
+                  className={`hero-dot ${idx === heroIdx ? 'active' : ''}`}
+                  onClick={() => setHeroIdx(idx)}
+                />
+              ))}
             </div>
           </div>
+        </div>
 
-          <div className="hero-visual">
-            <div className="hero-teal-corner" aria-hidden="true" />
-            <div className="hero-main-frame">
-              <img
-                src={HERO_SLIDES[heroIdx].image}
-                alt={HERO_SLIDES[heroIdx].alt}
-                loading="eager"
-              />
-              <div className="hero-banner-controls" role="tablist" aria-label="Hero banner slides">
-                {HERO_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === heroIdx}
-                    aria-label={s.label}
-                    className={`hero-dot ${idx === heroIdx ? 'active' : ''}`}
-                    onClick={() => setHeroIdx(idx)}
-                  />
-                ))}
+        {/* 2. Integrated Hairline Trust Bar (cleanly anchored inside Hero bottom) */}
+        <div className="hero-bottom-bar">
+          <div className="container hero-stats-grid">
+            <div className="hero-stat-item">
+              <Trophy size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div>
+                <strong>1,000+ Selections</strong>
+                <span>Last 10 Years across AISSEE, RMS &amp; RIMC</span>
               </div>
             </div>
-
-            <div className="hero-inset-card">
-              <img src="/images/hero-inset-classroom.jpg" alt="Classroom mentoring session at The Prime Classes Gwalior" />
-              <div className="hero-inset-caption">
-                <span>Small Focused Batches</span>
-                <span style={{ color: 'var(--gold-600)' }}>2026</span>
+            <div className="hero-stat-item">
+              <Award size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div>
+                <strong>2026 Verified Results</strong>
+                <span>100 Sainik School · 18 RMS · 1 RIMC</span>
+              </div>
+            </div>
+            <div className="hero-stat-item">
+              <Star size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div>
+                <strong>4.9★ Rated Coaching</strong>
+                <span>841+ verified parent reviews in Gwalior</span>
+              </div>
+            </div>
+            <div className="hero-stat-item">
+              <ShieldCheck size={18} className="hero-stat-icon" aria-hidden="true" />
+              <div>
+                <strong>Reg. No. C/1737531</strong>
+                <span>Trusted institute founded 31 Aug 2016</span>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* 2. Floating Trust Bar straddling Hero cut (Ref 1) */}
-      <div className="container trust-strip-wrap">
-        <div className="trust-strip">
-          <div className="trust-item">
-            <span className="trust-icon" aria-hidden="true">
-              <Trophy size={20} />
-            </span>
-            <div>
-              <strong>1,000+ Selections</strong>
-              <span>Last 10 Years across AISSEE, RMS &amp; RIMC</span>
-            </div>
-          </div>
-          <div className="trust-item">
-            <span className="trust-icon" aria-hidden="true">
-              <Award size={20} />
-            </span>
-            <div>
-              <strong>2026 Verified Results</strong>
-              <span>100 Sainik School · 18 RMS · 1 RIMC</span>
-            </div>
-          </div>
-          <div className="trust-item">
-            <span className="trust-icon" aria-hidden="true">
-              <Star size={20} />
-            </span>
-            <div>
-              <strong>4.9★ Rated Coaching</strong>
-              <span>841+ verified parent reviews in Gwalior</span>
-            </div>
-          </div>
-          <div className="trust-item">
-            <span className="trust-icon" aria-hidden="true">
-              <ShieldCheck size={20} />
-            </span>
-            <div>
-              <strong>Reg. No. C/1737531</strong>
-              <span>Trusted institute founded 31 Aug 2016</span>
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* Achievements & Results Ticker (exact copy preserved) */}
       <div className="results-ticker" aria-label="Achievements and scholarship announcement ticker">
@@ -205,17 +172,21 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 3. Target Exams Portrait Showcase (Ref 1 Signature Layout) */}
+      {/* 3. Target Exams Editorial Showcase (Reference 2-Column Split + Tabbed Preview) */}
       <section className="section">
         <div className="container">
-          <div className="section-header-center">
-            <span className="kicker">Focused Entrance Coaching</span>
-            <h2 className="section-title">
-              Inspiring Top Ranks for Our <span className="editorial-italic">Target Exams</span>
-            </h2>
-            <p className="section-subtitle">
-              Structured classroom and online programmes tailored for India’s top military and residential schools.
-            </p>
+          <div className="editorial-split-head">
+            <div>
+              <span className="kicker">Focused Entrance Coaching</span>
+            </div>
+            <div>
+              <h2 className="section-title">
+                Inspiring Top Ranks for Our <span className="editorial-italic">Target Exams</span>
+              </h2>
+              <p className="section-subtitle">
+                Structured classroom and online programmes tailored for India’s top military and residential schools.
+              </p>
+            </div>
           </div>
 
           <div className="exams-grid">
@@ -239,23 +210,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Important Exam Updates & Alerts — Stacked Dark Editorial Bars (Ref 2) */}
+      {/* 4. Important Exam Updates & Alerts — Clean 2-Column Hairline List */}
       <section className="section notice-band">
-        <div className="container">
-          <div className="section-header-row">
-            <div>
-              <span className="kicker">
-                <Bell size={14} aria-hidden="true" />
-                Live Exam Updates • Official Notice Board
-              </span>
-              <h2 className="section-title" style={{ marginBottom: '0.35rem' }}>
-                Important Exam Updates &amp; <span className="editorial-italic">Alerts</span>
-              </h2>
-              <p className="section-subtitle">
-                Defence entrance exams, scholarship tests, admit cards, and free study resources.
-              </p>
-            </div>
-            <Link to="/student-corner" className="btn btn-outline-light btn-sm">
+        <div className="container editorial-split-body">
+          <div>
+            <span className="kicker">
+              <Bell size={14} aria-hidden="true" />
+              Official Notice Board
+            </span>
+            <h2 className="section-title" style={{ marginBottom: '0.6rem' }}>
+              Important Exam Updates &amp; <span className="editorial-italic">Alerts</span>
+            </h2>
+            <p className="section-subtitle" style={{ marginBottom: '1.35rem' }}>
+              Defence entrance exams, scholarship tests, admit cards, and free study resources.
+            </p>
+            <Link to="/student-corner" className="btn btn-navy btn-sm">
               <span>View All Exam Alerts</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -287,12 +256,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Selections Growth (2020–2026) Interactive Stacked/Grouped Chart (Ref 2 KPI Band) */}
-      <section className="section">
-        <div className="container">
-          <SelectionsChart rows={data?.selectionsGrowth} />
-        </div>
-      </section>
+      {/* 5. Selections Growth (2020–2026) Full-Width Green Editorial Band */}
+      <SelectionsChart rows={data?.selectionsGrowth} />
 
       {/* 6. Offline Campus vs Online Learning (Ref 3 Split Comparison) */}
       <section className="section section-alt">
@@ -398,43 +363,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Video Spotlight with Outlined Display Motif (Ref 1) */}
-      <section className="section section-white" style={{ paddingBottom: '1.5rem' }}>
-        <div className="container">
-          <div className="spotlight-stage">
-            <span className="spotlight-outline-text spotlight-outline-top" aria-hidden="true">
-              building
+      {/* 7. Full-Width Minimal Video Spotlight Banner */}
+      <section className="spotlight-full-band" aria-label="Featured Student Success Story">
+        <button
+          type="button"
+          className="spotlight-card"
+          onClick={() => videos[0] && setActiveVideo(videos[0])}
+          aria-label="Play featured student success story: Aditya Sengar AIR 51"
+        >
+          <img src="/images/video-spotlight-auditorium.jpg" alt="The Prime Classes Felicitation Auditorium" />
+          <span className="spotlight-play-btn" aria-hidden="true">
+            <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />
+          </span>
+          <div className="spotlight-overlay">
+            <span className="spotlight-caption">
+              Watch Aditya Sengar — Sainik School (AIR 51) &amp; RMS Dholpur
             </span>
-            <span className="spotlight-outline-text spotlight-outline-side" aria-hidden="true">
-              officers
-            </span>
-            <button
-              type="button"
-              className="spotlight-card"
-              onClick={() =>
-                videos[0] &&
-                setActiveVideo(videos[0])
-              }
-              aria-label="Play featured student success story: Aditya Sengar AIR 51"
-            >
-              <img src="/images/video-spotlight-auditorium.jpg" alt="The Prime Classes Felicitation Auditorium" />
-              <span className="spotlight-play-btn" aria-hidden="true">
-                <Play size={30} fill="currentColor" style={{ marginLeft: 3 }} />
-              </span>
-              <div className="spotlight-overlay">
-                <span className="tag tag-urgent" style={{ alignSelf: 'flex-start', marginBottom: '0.65rem' }}>
-                  Featured Success Story
-                </span>
-                <h2 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.4rem, 1.1rem + 1.4vw, 2.3rem)', fontWeight: 800 }}>
-                  Unlocking <span className="editorial-italic" style={{ color: 'var(--teal-200)' }}>Potential</span> and Shaping Young Cadets
-                </h2>
-                <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(232,239,250,0.88)' }}>
-                  Watch Aditya Sengar — Sainik School (AIR 51) &amp; RMS Dholpur share his preparation journey.
-                </p>
-              </div>
-            </button>
           </div>
-        </div>
+        </button>
       </section>
 
       {/* 8. Selected Students Video Testimonials Carousel (All 12 exact YouTube IDs) */}
@@ -513,10 +459,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Why Choose The Prime Classes (Ref 2 4-card architectural row) */}
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-header-center">
+      {/* 9. Why Choose The Prime Classes (Reference 2-Column Editorial Principles Grid) */}
+      <section className="section">
+        <div className="container editorial-split-body">
+          <div>
             <span className="kicker">Why Choose The Prime Classes</span>
             <h2 className="section-title">
               Built for Discipline, Clarity &amp; <span className="editorial-italic">Top Ranks</span>
@@ -525,8 +471,8 @@ export default function HomePage() {
               href={meta?.googleReviewsUrl || 'https://share.google/nxM808zcoIfXyi7QH'}
               target="_blank"
               rel="noreferrer"
-              className="tag tag-gold"
-              style={{ marginTop: '0.5rem', padding: '0.45rem 1rem', fontSize: '0.8rem' }}
+              className="btn btn-navy btn-sm"
+              style={{ marginTop: '0.75rem' }}
             >
               ★ 4.9★ Rated (841+ Google Reviews)
             </a>
@@ -534,31 +480,31 @@ export default function HomePage() {
 
           <div className="why-grid">
             <div className="why-card">
-              <div className="why-icon-ring" aria-hidden="true">
-                <Award size={28} />
+              <div className="why-card-head">
+                <h3>Expert Defence Faculty</h3>
+                <span className="why-card-num">01</span>
               </div>
-              <h3>Expert Defence Faculty</h3>
               <p>Dedicated subject mentors specializing in AISSEE, RMS-CET, RIMC, JNVST &amp; NDA Foundation patterns.</p>
             </div>
-            <div className="why-card featured">
-              <div className="why-icon-ring" aria-hidden="true">
-                <ClipboardCheck size={28} />
+            <div className="why-card">
+              <div className="why-card-head">
+                <h3>Regular OMR &amp; Online Mock Tests</h3>
+                <span className="why-card-num">02</span>
               </div>
-              <h3>Regular OMR &amp; Online Mock Tests</h3>
               <p>Weekly exam-hall simulations on OMR sheets and online tests with clear error analysis &amp; feedback.</p>
             </div>
             <div className="why-card">
-              <div className="why-icon-ring" aria-hidden="true">
-                <Users size={28} />
+              <div className="why-card-head">
+                <h3>Small Focused Batches</h3>
+                <span className="why-card-num">03</span>
               </div>
-              <h3>Small Focused Batches</h3>
               <p>Personal attention, quick doubt-clearing, and regular parent updates so no student falls behind.</p>
             </div>
             <div className="why-card">
-              <div className="why-icon-ring" aria-hidden="true">
-                <BookOpen size={28} />
+              <div className="why-card-head">
+                <h3>Brahmastra Study Material &amp; Discipline</h3>
+                <span className="why-card-num">04</span>
               </div>
-              <h3>Brahmastra Study Material &amp; Discipline</h3>
               <p>Pattern-aligned model papers, module sets, PYQs &amp; structured daily study habits built for top ranks.</p>
             </div>
           </div>

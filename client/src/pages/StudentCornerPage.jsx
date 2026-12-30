@@ -136,7 +136,7 @@ export function StudentLoginPage() {
     <section className="section">
       <div className="container" style={{ maxWidth: '580px' }}>
         <div className="card" style={{ textAlign: 'center', padding: '2.75rem 2rem' }}>
-          <Lock size={44} style={{ color: 'var(--navy-900)', marginInline: 'auto', marginBottom: '1rem' }} />
+          <Lock size={44} style={{ color: 'var(--navy-900)', display: 'block', marginInline: 'auto', marginBottom: '1rem' }} />
           <span className="tag tag-gold" style={{ marginBottom: '0.65rem' }}>Unified Student Portal • Coming Soon</span>
           <h1 style={{ margin: '0 0 0.6rem', fontSize: '1.85rem', color: 'var(--navy-950)' }}>Student Login Portal</h1>
           <p style={{ color: 'var(--ink-secondary)', marginBottom: '1.5rem' }}>

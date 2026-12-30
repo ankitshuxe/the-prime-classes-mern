@@ -4,19 +4,17 @@ import {
   ChevronDown,
   Clock,
   GraduationCap,
-  Menu,
   Phone,
-  Shield,
   Smartphone,
-  X,
 } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
+import BrandLogo from './BrandLogo';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about-us' },
   {
-    label: 'Courses & Batches',
+    label: 'Courses',
     id: 'courses',
     children: [
       { label: 'Offline Courses', desc: 'Gwalior Campus (Class 1–10)', to: '/our-course#offline-courses' },
@@ -55,15 +53,11 @@ export default function Header() {
   const location = useLocation();
   const [openDropdown, setOpenDropdown] = useState(null);
   const [pinnedDropdown, setPinnedDropdown] = useState(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSub, setMobileSub] = useState(null);
   const navRef = useRef(null);
 
   useEffect(() => {
     setOpenDropdown(null);
     setPinnedDropdown(null);
-    setMobileOpen(false);
-    setMobileSub(null);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
@@ -77,7 +71,6 @@ export default function Header() {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
         setPinnedDropdown(null);
-        setMobileOpen(false);
       }
     }
     document.addEventListener('mousedown', onDocClick);
@@ -136,13 +129,7 @@ export default function Header() {
       <div className="header-main">
         <div className="container header-inner">
           <Link to="/" className="brand-lockup" aria-label="The Prime Classes Home">
-            <span className="brand-crest" aria-hidden="true">
-              <Shield size={22} strokeWidth={2.4} />
-            </span>
-            <span className="brand-text">
-              <span className="brand-name">The Prime Classes</span>
-              <span className="brand-sub">Gwalior · Defence Coaching</span>
-            </span>
+            <BrandLogo variation="horizontal" variant="light" height={42} />
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
@@ -214,78 +201,9 @@ export default function Header() {
               <GraduationCap size={16} aria-hidden="true" />
               <span>Scholarship</span>
             </Link>
-            <button
-              type="button"
-              className="mobile-menu-btn"
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-drawer"
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-              <span>Menu</span>
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Responsive Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label="Mobile Navigation">
-          <div className="container">
-            <ul className="mobile-nav-list">
-              {NAV_ITEMS.map((item) =>
-                item.children ? (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className="mobile-nav-trigger"
-                      aria-expanded={mobileSub === item.id}
-                      onClick={() => setMobileSub((cur) => (cur === item.id ? null : item.id))}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        size={17}
-                        aria-hidden="true"
-                        style={{
-                          transform: mobileSub === item.id ? 'rotate(180deg)' : 'none',
-                          transition: 'transform 160ms ease',
-                        }}
-                      />
-                    </button>
-                    {mobileSub === item.id && (
-                      <ul className="mobile-sublist">
-                        {item.children.map((sub) => (
-                          <li key={sub.label}>
-                            <Link to={sub.to}>{sub.label}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ) : (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="mobile-nav-link"
-                      aria-current={isCurrent(item.to) ? 'page' : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              )}
-            </ul>
-            <div style={{ marginTop: '1rem', display: 'grid', gap: '0.6rem' }}>
-              <Link to="/mega-scholarship-test-2027" className="btn btn-gold">
-                Mega Scholarship Test 2027
-              </Link>
-              <Link to="/enquiry" className="btn btn-outline-light">
-                Enquire for Admission →
-              </Link>
-            </div>
-          </div>
-        </nav>
-      )}
     </header>
   );
 }

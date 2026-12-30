@@ -7,7 +7,7 @@ const EXAM_CONTENT = {
     badge: 'RIMC Dehradun',
     title: 'RIMC Coaching in Gwalior & Online',
     subtitle: 'Descriptive Maths, English writing, GK & Viva-Voce mentoring for Class 6th, 7th & 8th.',
-    image: '/images/exam-rimc-cadet.jpg',
+    image: '/images/institute-rimc.jpg',
     stat: '2 Verified Selections (2025–26)',
     features: [
       'Step-by-step descriptive Mathematics answer writing practice',
@@ -26,7 +26,7 @@ const EXAM_CONTENT = {
     badge: 'Rashtriya Military School',
     title: 'RMS-CET Coaching (Class 6 & Class 9)',
     subtitle: '87 verified RMS selections (2020–26) across Chail, Ajmer, Belgaum, Bengaluru & Dholpur.',
-    image: '/images/exam-rms-cadet.jpg',
+    image: '/images/institute-rms.jpg',
     stat: '87 Selections (2020–26)',
     features: [
       'Complete RMS-CET written syllabus with weekly OMR mocks',
@@ -45,7 +45,7 @@ const EXAM_CONTENT = {
     badge: 'Sainik School (AISSEE)',
     title: 'Sainik School (AISSEE) Coaching',
     subtitle: '575 verified AISSEE selections (2020–26) with Brahmastra books & timed OMR drills.',
-    image: '/images/exam-sainik-cadet.jpg',
+    image: '/images/institute-sainik.jpg',
     stat: '575 Selections (2020–26)',
     features: [
       'Aligned strictly to the latest NTA AISSEE blueprint (Class 6 & 9)',
@@ -121,7 +121,7 @@ const EXAM_CONTENT = {
     badge: 'JNVST Foundation',
     title: 'Navodaya Vidyalaya (JNVST) Course',
     subtitle: 'Mental Ability visual reasoning, Arithmetic & Language mastery for Class 6th & 9th JNVST.',
-    image: '/images/exam-navodaya-student.jpg',
+    image: '/images/institute-navodaya.jpg',
     stat: '75% Rural Quota Focus',
     features: [
       'Intensive 40-question non-verbal Mental Ability figure training',

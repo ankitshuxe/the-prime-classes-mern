@@ -153,7 +153,7 @@ export default function ScholarshipPage() {
               </div>
               <div className="field">
                 <label htmlFor="ns-phone">Mobile Number (10 Digits) *</label>
-                <input id="ns-phone" name="phone" type="tel" required pattern="[0-9+\s-]{10,15}" value={form.phone} onChange={update('phone')} placeholder="e.g. 9876543210" />
+                <input id="ns-phone" name="phone" type="tel" required pattern="[0-9+\s\-]{10,15}" value={form.phone} onChange={update('phone')} placeholder="e.g. 9876543210" />
               </div>
               <div className="field">
                 <label htmlFor="ns-class">Current Class *</label>

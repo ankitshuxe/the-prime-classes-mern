@@ -8,11 +8,11 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Shield,
   Smartphone,
   Youtube,
 } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   const { data } = useSiteData();
@@ -45,14 +45,8 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Column 1 — Brand + Socials + Newsletter (Ref 2 + Ref 3) */}
           <div className="footer-col">
-            <Link to="/" className="brand-lockup" style={{ marginBottom: '1rem' }}>
-              <span className="brand-crest" aria-hidden="true">
-                <Shield size={24} strokeWidth={2.4} />
-              </span>
-              <span className="brand-text">
-                <span className="brand-name">The Prime Classes</span>
-                <span className="brand-sub">Est. 31 Aug 2016 · Gwalior</span>
-              </span>
+            <Link to="/" className="brand-lockup" style={{ marginBottom: '1rem' }} aria-label="The Prime Classes Home">
+              <BrandLogo variation="horizontal" variant="dark" height={44} />
             </Link>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.65, margin: '0 0 1rem', maxWidth: '34ch' }}>
               {meta?.tagline ||

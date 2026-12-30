@@ -21,8 +21,9 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
   const maxSingle = 115;
 
   return (
-    <div className="growth-band" id="tpc-sgc">
-      <div className="growth-top">
+    <section className="growth-band" id="tpc-sgc">
+      <div className="container">
+        <div className="growth-top">
         <div>
           <span className="kicker">
             <Award size={14} aria-hidden="true" />
@@ -56,21 +57,21 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
         </div>
       </div>
 
-      {/* Editorial KPI Line Cards (Ref 2) */}
+      {/* Editorial KPI Line Cards */}
       <div className="kpi-line-grid">
-        <div className="kpi-line-card" style={{ '--kpi-fill': '100%', '--kpi-color': '#e2eeea' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '100%', '--kpi-color': '#ffffff' }}>
           <strong>664</strong>
           <span>2020–2026 Total Selections</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '86%', '--kpi-color': '#6ea898' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '86%', '--kpi-color': '#8fc0b2' }}>
           <strong>575</strong>
           <span>Sainik School (2020–26)</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '48%', '--kpi-color': '#b9d6cd' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '48%', '--kpi-color': '#d5e5df' }}>
           <strong>87</strong>
           <span>RMS Selections (2020–26)</span>
         </div>
-        <div className="kpi-line-card" style={{ '--kpi-fill': '22%', '--kpi-color': '#49b897' }}>
+        <div className="kpi-line-card" style={{ '--kpi-fill': '22%', '--kpi-color': '#62b39c' }}>
           <strong>2</strong>
           <span>RIMC Selections (2025–26)</span>
         </div>
@@ -80,15 +81,15 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
         <div className="chart-readout-row">
           <div className="chart-legend" aria-label="Legend">
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#6ea898' }} />
+              <span className="legend-swatch" style={{ background: '#8fc0b2' }} />
               Sainik School
             </span>
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#dce9e4' }} />
+              <span className="legend-swatch" style={{ background: '#e6efec' }} />
               RMS
             </span>
             <span className="legend-dot">
-              <span className="legend-swatch" style={{ background: '#49b897' }} />
+              <span className="legend-swatch" style={{ background: '#62b39c' }} />
               RIMC
             </span>
           </div>
@@ -118,14 +119,14 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                         className="chart-seg"
                         style={{
                           height: `${(row.sainik / maxTotal) * 84}%`,
-                          background: '#6ea898',
+                          background: '#8fc0b2',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: `${(row.rms / maxTotal) * 84}%`,
-                          background: '#dce9e4',
+                          background: '#e6efec',
                         }}
                       />
                       {row.rimc > 0 && (
@@ -133,7 +134,7 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                           className="chart-seg"
                           style={{
                             height: `${Math.max(4, (row.rimc / maxTotal) * 84)}%`,
-                            background: '#49b897',
+                            background: '#62b39c',
                           }}
                         />
                       )}
@@ -144,21 +145,21 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
                         className="chart-seg"
                         style={{
                           height: `${(row.sainik / maxSingle) * 84}%`,
-                          background: '#6ea898',
+                          background: '#8fc0b2',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: `${Math.max(3, (row.rms / maxSingle) * 84)}%`,
-                          background: '#dce9e4',
+                          background: '#e6efec',
                         }}
                       />
                       <div
                         className="chart-seg"
                         style={{
                           height: row.rimc > 0 ? '8%' : '0%',
-                          background: '#49b897',
+                          background: '#62b39c',
                         }}
                       />
                     </div>
@@ -184,6 +185,7 @@ export default function SelectionsChart({ rows = DEFAULT_GROWTH, title = 'Our Se
           Hover or tap any year bar to inspect exact exam-wise selections (Swipe horizontally on small screens).
         </p>
       </div>
-    </div>
+      </div>
+    </section>
   );
 }
