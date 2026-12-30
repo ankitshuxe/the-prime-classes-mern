@@ -83,14 +83,11 @@ export default function HomePage() {
                 <span>Gwalior’s Trusted Defence Entrance Institute · Since 2016</span>
               </div>
               <h1 className="hero-title">
-                Turn Defence Ambition into <span className="editorial-italic">Achievement</span> &amp;{' '}
-                <span className="editorial-italic">Selection</span>.
+                Turn Defence Ambition into <span className="editorial-italic">Selection</span>.
               </h1>
               <p className="hero-desc">
-                Premier coaching for <strong>Sainik School (AISSEE)</strong>,{' '}
-                <strong>Rashtriya Military School (RMS)</strong>, <strong>RIMC Dehradun</strong>, and{' '}
-                <strong>Navodaya Vidyalaya (JNVST)</strong> — structured offline mentoring in Gwalior &amp;
-                live online batches across India.
+                Premier <strong>Sainik School</strong>, <strong>RMS</strong>, <strong>RIMC</strong> &amp;{' '}
+                <strong>Navodaya</strong> coaching — Gwalior campus &amp; pan-India live batches.
               </p>
               <div className="hero-cta-row">
                 <Link to="/scholarship" className="btn btn-navy btn-lg">

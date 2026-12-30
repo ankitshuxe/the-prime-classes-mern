@@ -874,9 +874,6 @@ aside[style*='navy-950'] .btn-gold:hover,
 .hero-title .editorial-italic {
   color: var(--navy-900);
   font-weight: 400;
-  text-decoration: underline;
-  text-decoration-color: rgba(49, 82, 73, 0.35);
-  text-underline-offset: 6px;
 }
 
 .hero-desc {
